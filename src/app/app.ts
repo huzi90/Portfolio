@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 import { AfterViewInit, Component, ElementRef, Inject, OnDestroy, PLATFORM_ID, ViewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
@@ -94,4 +95,17 @@ export class App implements AfterViewInit, OnDestroy {
     this.removePointerListener?.();
     this.animationContext?.revert();
   }
+=======
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly title = signal('huzaifa-portfolio');
+>>>>>>> Stashed changes
 }
