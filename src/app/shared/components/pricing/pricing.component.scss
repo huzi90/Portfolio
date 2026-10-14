@@ -133,9 +133,11 @@
 }
 
 .pricing-footer a {
+	align-items: center;
 	border-bottom: 1px solid var(--pricing-accent);
 	color: var(--pricing-paper);
-	padding-bottom: 0.55rem;
+	display: inline-flex;
+	min-height: 2.75rem;
 	text-decoration: none;
 }
 

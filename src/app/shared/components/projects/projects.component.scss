@@ -233,6 +233,7 @@
 	color: var(--projects-paper);
 	display: inline-flex;
 	gap: 0.65rem;
+	min-height: 2.75rem;
 	margin-top: 1.25rem;
 	text-decoration: none;
 }
@@ -307,4 +308,3 @@
 		min-height: 15rem;
 	}
 }
-

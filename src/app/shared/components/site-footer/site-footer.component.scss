@@ -85,6 +85,7 @@
 	font-size: clamp(0.8rem, 1.2vw, 1.1rem);
 	gap: 1rem;
 	letter-spacing: 0.05em;
+	min-height: 2.75rem;
 	padding-bottom: 0.75rem;
 	text-decoration: none;
 }
@@ -109,6 +110,9 @@
 
 .footer-nav a,
 .footer-links a {
+	align-items: center;
+	display: inline-flex;
+	min-height: 2.75rem;
 	text-decoration: none;
 }
 

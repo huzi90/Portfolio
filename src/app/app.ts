@@ -48,18 +48,20 @@ export class App implements AfterViewInit, OnDestroy {
       gsap.to(root.querySelector('.hero-grid'), { yPercent: 10, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.8 } });
       gsap.to(root.querySelector('.hero-content'), { yPercent: -12, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.8 } });
 
-      const moveX = gsap.quickTo(this.cursor.nativeElement, 'x', { duration: 0.45, ease: 'power3.out' });
-      const moveY = gsap.quickTo(this.cursor.nativeElement, 'y', { duration: 0.45, ease: 'power3.out' });
-      const handlePointerMove = (event: PointerEvent) => {
-        moveX(event.clientX);
-        moveY(event.clientY);
-        decorativeElements.forEach((element) => {
-          const amount = Number(element.dataset['parallax'] ?? 0);
-          gsap.to(element, { x: (event.clientX / window.innerWidth - 0.5) * amount, y: (event.clientY / window.innerHeight - 0.5) * amount, duration: 1.2, ease: 'power2.out', overwrite: true });
-        });
-      };
-      document.addEventListener('pointermove', handlePointerMove, { passive: true });
-      this.removePointerListener = () => document.removeEventListener('pointermove', handlePointerMove);
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const moveX = gsap.quickTo(this.cursor.nativeElement, 'x', { duration: 0.45, ease: 'power3.out' });
+        const moveY = gsap.quickTo(this.cursor.nativeElement, 'y', { duration: 0.45, ease: 'power3.out' });
+        const handlePointerMove = (event: PointerEvent) => {
+          moveX(event.clientX);
+          moveY(event.clientY);
+          decorativeElements.forEach((element) => {
+            const amount = Number(element.dataset['parallax'] ?? 0);
+            gsap.to(element, { x: (event.clientX / window.innerWidth - 0.5) * amount, y: (event.clientY / window.innerHeight - 0.5) * amount, duration: 1.2, ease: 'power2.out', overwrite: true });
+          });
+        };
+        document.addEventListener('pointermove', handlePointerMove, { passive: true });
+        this.removePointerListener = () => document.removeEventListener('pointermove', handlePointerMove);
+      }
     }, root);
   }
 
